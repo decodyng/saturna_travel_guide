@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#272c3f">
+<title>Getting to Saturna</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+Double+Pica+SC&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="page">
+<main class="sheet">
+  <nav aria-label="On this page"><a href="#plan">Plan</a><a href="#cost">Cost</a><a href="#options">Compare</a><a href="#notes-section">Worth knowing</a><a href="#chat">Ask</a><a id="siteLink" hidden></a></nav>
+  <header class="top">
+    <h1>Getting to Saturna</h1>
+    <p>Flights, ferries and beds for the wedding on Saturday, June 19, 2027. Change anything below and the plan reworks itself.</p>
+  </header>
+
+  <form id="controls" class="controls" aria-label="Your trip">
+    <div class="row">
+      <fieldset data-name="airport"><legend>Fly into</legend>
+        <label><input type="radio" name="airport" value="YYJ"><span>Victoria</span></label>
+        <label><input type="radio" name="airport" value="YVR"><span>Vancouver</span></label>
+      </fieldset>
+      <fieldset data-name="landDay"><legend>Land on</legend>
+        <label><input type="radio" name="landDay" value="thu"><span>Thu 17</span></label>
+        <label><input type="radio" name="landDay" value="fri"><span>Fri 18</span></label>
+        <label><input type="radio" name="landDay" value="sat"><span>Sat 19</span></label>
+      </fieldset>
+      <div class="field"><label for="landTime">Landing at</label><input type="time" id="landTime" name="landTime" step="300" required></div>
+      <fieldset data-name="transport"><legend>Get around by</legend>
+        <label><input type="radio" name="transport" value="foot"><span>Foot and taxi</span></label>
+        <label><input type="radio" name="transport" value="car"><span>Rental car</span></label>
+      </fieldset>
+      <div class="field"><label for="party">Travellers</label><input type="number" id="party" name="party" min="1" max="8" inputmode="numeric" required></div>
+    </div>
+    <div class="row">
+      <fieldset data-name="midpoint"><legend>On the way in</legend>
+        <label><input type="radio" name="midpoint" value="none"><span>Go straight through</span></label>
+        <label><input type="radio" name="midpoint" value="sidney"><span>Sleep in Sidney</span></label>
+        <label class="yvr-only"><input type="radio" name="midpoint" value="tsawwassen"><span>Sleep in Tsawwassen</span></label>
+      </fieldset>
+      <fieldset data-name="route" class="yvr-only route-field"><legend>Ferry route</legend>
+        <label><input type="radio" name="route" value="auto"><span>Soonest</span></label>
+        <label><input type="radio" name="route" value="direct"><span>Direct via Mayne</span></label>
+        <label><input type="radio" name="route" value="swartz"><span>Via Swartz Bay</span></label>
+      </fieldset>
+      <fieldset data-name="leave"><legend>After the wedding</legend>
+        <label><input type="radio" name="leave" value="sat"><span>Leave that night</span></label>
+        <label><input type="radio" name="leave" value="sun"><span>Stay, leave Sun</span></label>
+        <label><input type="radio" name="leave" value="mon"><span>Stay, leave Mon</span></label>
+      </fieldset>
+    </div>
+    <div class="row quiet">
+      <div class="field"><label for="ceremony">Ceremony starts</label><input type="time" id="ceremony" name="ceremony" step="300" required><small id="ceremonyNote">Our guess, not confirmed</small></div>
+      <div class="field"><label for="timetable">Ferry times from</label><select id="timetable" name="timetable"></select><small>June 2027 isn’t published yet</small></div>
+    </div>
+  </form>
+
+  <section class="result" id="plan" aria-label="Your plan">
+    <div class="chart"><svg id="map" viewBox="0 0 330 440" role="img" aria-labelledby="mapTitle"><title id="mapTitle">Schematic map of your route</title></svg><p class="fine">Sketch only, not for navigation.</p></div>
+    <div class="plan">
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <ul id="warnings" class="warnings"></ul>
+      <dl id="stats" class="stats"></dl>
+      <div id="days" class="days"></div>
+      <ul class="key" aria-hidden="true"><li class="ferry">Ferry</li><li class="road">Road and airport</li><li class="wait">Waiting</li><li class="sleep">Asleep</li><li class="wedding">Wedding</li></ul>
+    </div>
+  </section>
+
+  <section class="steps-wrap">
+    <div><h2>Step by step</h2>
+      <div class="picks"><div class="field" id="inPick"><label for="inSail">Ferry to Saturna</label><select id="inSail"></select></div><div class="field" id="outPick"><label for="outSail">Ferry home</label><select id="outSail"></select></div></div>
+      <ol id="steps" class="steps"></ol></div>
+    <div id="cost">
+      <h2>What it costs</h2>
+      <form id="flightForm" class="flight"><label for="origin">Flying from</label><div class="inline"><input id="origin" name="origin" placeholder="City or airport code" maxlength="40" autocomplete="off"><button type="submit">Find fares</button></div></form>
+      <div id="fares" class="fares" aria-live="polite"></div>
+      <table class="costs"><caption>On the ground, in Canadian dollars</caption><tbody id="costs"></tbody></table>
+      <p class="fine">Ferry fares are BC Ferries’ December 2026 prices. Beds and taxis are rough estimates. Food and car rental are not included.</p>
+    </div>
+  </section>
+
+  <section id="options">
+    <h2>Compare the main options</h2>
+    <p>Same landing time, travellers and ceremony as above. Pick one to load it.</p>
+    <div class="scroll"><table class="compare" id="compare"></table></div>
+  </section>
+
+  <section class="notes" id="notes-section"><h2>Worth knowing</h2><ul id="notes"></ul><p id="sources" class="fine"></p></section>
+</main>
+
+<aside class="chat sheet" id="chat" aria-label="Ask Claude">
+  <header><h2>Ask about your trip</h2><p>Claude knows these timetables and can look up flights. Check anything important before you book.</p></header>
+  <div id="log" class="log" role="log" aria-live="polite"></div>
+  <div id="starters" class="starters"></div>
+  <form id="ask"><label for="question" class="sr">Your question</label><textarea id="question" rows="2" maxlength="2000" placeholder="I’m coming from Chicago and hate early mornings"></textarea><button type="submit">Ask</button></form>
+</aside>
+</div>
+<a class="jump" href="#chat">Ask a question</a>
+</body>
+</html>

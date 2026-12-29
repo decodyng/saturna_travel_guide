@@ -1,0 +1,21 @@
+[Unit]
+Description=Saturna wedding travel guide
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/saturna_guide/node /opt/saturna_guide/app/server.js
+Environment=NODE_ENV=production PORT=8787 FARE_CACHE=/var/lib/saturna_guide/fares.json
+EnvironmentFile=/etc/saturna_guide.env
+Restart=on-failure
+RestartSec=3
+DynamicUser=yes
+StateDirectory=saturna_guide
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
